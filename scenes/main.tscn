@@ -1,0 +1,446 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_maingd"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_maingd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="Background" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(540, 960)
+offset_right = 540.0
+offset_bottom = 960.0
+color = Color(0.0588235, 0.0588235, 0.0862745, 1)
+
+[node name="GameContainerVisual" type="Panel" parent="."]
+offset_left = 40.0
+offset_top = 200.0
+offset_right = 500.0
+offset_bottom = 900.0
+
+[node name="AimLine" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+default_color = Color(1, 1, 1, 0.3)
+
+[node name="GameOverLine" type="Line2D" parent="."]
+points = PackedVector2Array(40, 220, 500, 220)
+width = 2.0
+default_color = Color(0.8, 0.2, 0.2, 0.5)
+
+[node name="Fruits" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HeaderPanel" type="Panel" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 110.0
+grow_horizontal = 2
+
+[node name="ScoreContainer" type="VBoxContainer" parent="UI/HUD/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -28.0
+offset_right = 150.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_constants/separation = -2
+
+[node name="ScoreTitle" type="Label" parent="UI/HUD/HeaderPanel/ScoreContainer"]
+layout_mode = 2
+text = "SCORE"
+
+[node name="ScoreVal" type="Label" parent="UI/HUD/HeaderPanel/ScoreContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="HighScoreContainer" type="VBoxContainer" parent="UI/HUD/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -28.0
+offset_right = 65.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -2
+
+[node name="HighScoreTitle" type="Label" parent="UI/HUD/HeaderPanel/HighScoreContainer"]
+layout_mode = 2
+text = "BEST"
+
+[node name="HighScoreVal" type="Label" parent="UI/HUD/HeaderPanel/HighScoreContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="NextContainer" type="VBoxContainer" parent="UI/HUD/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -32.0
+offset_right = -20.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="NextTitle" type="Label" parent="UI/HUD/HeaderPanel/NextContainer"]
+layout_mode = 2
+text = "NEXT"
+
+[node name="PreviewRect" type="TextureRect" parent="UI/HUD/HeaderPanel/NextContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SettingsBtn" type="Button" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 120.0
+offset_right = -22.0
+offset_bottom = 160.0
+grow_horizontal = 0
+text = "⚙"
+
+[node name="EvolutionPanel" type="Panel" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -52.0
+offset_right = -20.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/HUD/EvolutionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 0
+
+[node name="EvoList" type="HBoxContainer" parent="UI/HUD/EvolutionPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MainMenu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0588235, 0.0862745, 0.862745)
+
+[node name="VBox" type="VBoxContainer" parent="UI/MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="SpacerTop" type="Control" parent="UI/MainMenu/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/MainMenu/VBox"]
+layout_mode = 2
+text = "FRUIT MERGE"
+horizontal_alignment = 1
+
+[node name="SpacerMiddle" type="Control" parent="UI/MainMenu/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayBtn" type="Button" parent="UI/MainMenu/VBox"]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "PLAY"
+
+[node name="SpacerBottom" type="Control" parent="UI/MainMenu/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BottomActions" type="HBoxContainer" parent="UI/MainMenu/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="SettingsBtn" type="Button" parent="UI/MainMenu/VBox/BottomActions"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "⚙"
+
+[node name="AboutBtn" type="Button" parent="UI/MainMenu/VBox/BottomActions"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "ℹ"
+
+[node name="SpacerEnd" type="Control" parent="UI/MainMenu/VBox"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="GameOverMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/GameOverMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0588235, 0.0862745, 0.901961)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/GameOverMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverBox" type="VBoxContainer" parent="UI/GameOverMenu/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="UI/GameOverMenu/CenterContainer/GameOverBox"]
+layout_mode = 2
+text = "GAME OVER"
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverMenu/CenterContainer/GameOverBox"]
+layout_mode = 2
+text = "SCORE: 0"
+
+[node name="RestartBtn" type="Button" parent="UI/GameOverMenu/CenterContainer/GameOverBox"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="SettingsMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0588235, 0.0862745, 1)
+
+[node name="VBox" type="VBoxContainer" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Header" type="HBoxContainer" parent="UI/SettingsMenu/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BackBtn" type="Button" parent="UI/SettingsMenu/VBox/Header"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "←"
+
+[node name="Title" type="Label" parent="UI/SettingsMenu/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/SettingsMenu/VBox/Header"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="UI/SettingsMenu/VBox"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="UI/SettingsMenu/VBox/Content"]
+layout_mode = 2
+text = "Music Volume: 70%"
+
+[node name="MusicSlider" type="HSlider" parent="UI/SettingsMenu/VBox/Content"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="SFXLabel" type="Label" parent="UI/SettingsMenu/VBox/Content"]
+layout_mode = 2
+text = "SFX Volume: 70%"
+
+[node name="SFXSlider" type="HSlider" parent="UI/SettingsMenu/VBox/Content"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="MuteBtn" type="Button" parent="UI/SettingsMenu/VBox/Content"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Mute All: OFF"
+
+[node name="SpacerBottom" type="Control" parent="UI/SettingsMenu/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="AboutMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/AboutMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0588235, 0.0862745, 1)
+
+[node name="VBox" type="VBoxContainer" parent="UI/AboutMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="UI/AboutMenu/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BackBtn" type="Button" parent="UI/AboutMenu/VBox/Header"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "←"
+
+[node name="Title" type="Label" parent="UI/AboutMenu/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ABOUT"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/AboutMenu/VBox/Header"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="UI/AboutMenu/VBox"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="LogoRect" type="TextureRect" parent="UI/AboutMenu/VBox/Content"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AppName" type="Label" parent="UI/AboutMenu/VBox/Content"]
+layout_mode = 2
+text = "FRUIT MERGE"
+horizontal_alignment = 1
+
+[node name="CreatorTitle" type="Label" parent="UI/AboutMenu/VBox/Content"]
+layout_mode = 2
+text = "DEVELOPED BY"
+horizontal_alignment = 1
+
+[node name="CreatorName" type="Label" parent="UI/AboutMenu/VBox/Content"]
+layout_mode = 2
+text = "Tharun Birla"
+horizontal_alignment = 1
+
+[node name="GithubBtn" type="Button" parent="UI/AboutMenu/VBox/Content"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "GitHub Repository"
+
+[node name="Details" type="Label" parent="UI/AboutMenu/VBox/Content"]
+layout_mode = 2
+text = "A physics-based 2D merge puzzle game built with Godot 4.5. Drop fruits strategically to combine matching pairs into larger varieties. Watch out for the danger line!"
+autowrap_mode = 3
+
+[node name="SpacerBottom" type="Control" parent="UI/AboutMenu/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2

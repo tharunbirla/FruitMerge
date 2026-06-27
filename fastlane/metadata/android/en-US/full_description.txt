@@ -1,0 +1,8 @@
+Fruit Merge is a clean, physics-based puzzle game where you drop and combine matching fruits to evolve them. Connect strawberries, lemons, oranges, and apples until you merge two giant watermelons.
+
+Features:
+- Physics-based fruit dropping and collision.
+- A looping 8-bit procedural chiptune soundtrack.
+- Retro, synth-generated sound effects for merges and drops.
+- A fully responsive full-screen menu, settings, and about page.
+- Persistent local high scores.
